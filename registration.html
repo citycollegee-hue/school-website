@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form - AL-FARHAN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .form-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 50px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #004b87;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header img.logo {
+            max-height: 120px;
+            margin-bottom: 15px;
+        }
+
+        .header h1 {
+            color: #004b87;
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .header p {
+            margin: 5px 0 10px;
+            color: #555;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .header h3 {
+            margin: 0;
+            background: #b22222;
+            color: white;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 18px;
+        }
+
+        .photo-box {
+            position: absolute;
+            top: 50px;
+            right: 40px;
+            width: 120px;
+            height: 150px;
+            border: 2px dashed #999;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 13px;
+            background: #fafafa;
+        }
+
+        .section-title {
+            background-color: #004b87;
+            color: white;
+            padding: 8px 15px;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 25px 0 15px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-top: 8px;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            margin: 0;
+        }
+
+        .radio-group input {
+            margin-right: 5px;
+        }
+
+        .print-btn {
+            display: block;
+            width: 250px;
+            margin: 40px auto 0;
+            padding: 12px 20px;
+            background-color: #004b87;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .print-btn:hover {
+            background-color: #003366;
+            transform: translateY(-2px);
+        }
+
+        .print-btn i {
+            margin-right: 8px;
+        }
+
+        .signature-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+        }
+
+        .signature-box {
+            width: 220px;
+            border-top: 1px solid #000;
+            text-align: center;
+            padding-top: 10px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #004b87;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .back-btn i {
+            margin-right: 5px;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+
+            .form-container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .print-btn,
+            .back-btn {
+                display: none;
+            }
+
+            .header {
+                margin-top: 20px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                border: none;
+                border-bottom: 1px solid #555;
+                border-radius: 0;
+                padding: 5px 0;
+                background: transparent;
+                resize: none;
+            }
+
+            .form-group input::placeholder,
+            .form-group textarea::placeholder {
+                color: transparent;
+            }
+
+            .photo-box {
+                border: 1px solid #000;
+                top: 20px;
+                right: 0;
+            }
+
+            .section-title {
+                background-color: #eee !important;
+                color: #000 !important;
+                border: 1px solid #ccc;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .header h3 {
+                border: 1px solid #b22222;
+                color: #b22222;
+                background: white;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div style="max-width: 850px; margin: 0 auto;">
+        <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+
+    <div class="form-container">
+        <div class="header">
+            <img src="img.png.png" alt="AL-FARHAN Logo" class="logo">
+            <h1>AL-FARHAN</h1>
+            <p>MODEL SCHOOL & COLLEGE KOT-SHAKIR</p>
+            <h3>Admission / Registration Form</h3>
+        </div>
+
+        <div class="photo-box">
+            Paste Recent<br>Photograph
+        </div>
+
+        <form>
+            <div class="section-title">Program Details</div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Applying For Class / Grade:</label>
+                    <input type="text" placeholder="e.g., FSc, 9th, 10th">
+                </div>
+                <div class="form-group">
+                    <label>Session:</label>
+                    <input type="text" placeholder="2026 - 2027">
+                </div>
+                <div class="form-group">
+                    <label>Registration No (For Office Use):</label>
+                    <input type="text" disabled>
+                </div>
+            </div>
+
+            <div class="section-title">Student Information</div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Full Name (Block Letters):</label>
+                    <input type="text" placeholder="Enter student's full name">
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth:</label>
+                    <input type="date">
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Gender:</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="male"> Male</label>
+                        <label><input type="radio" name="gender" value="female"> Female</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>B-Form / ID Card No:</label>
+                    <input type="text" placeholder="00000-0000000-0">
+                </div>
+                <div class="form-group">
+                    <label>Religion:</label>
+                    <input type="text" placeholder="Enter religion">
+                </div>
+            </div>
+
+            <div class="section-title">Parent / Guardian Information</div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Father / Guardian Name:</label>
+                    <input type="text" placeholder="Enter father's name">
+                </div>
+                <div class="form-group">
+                    <label>CNIC No:</label>
+                    <input type="text" placeholder="00000-0000000-0">
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label>Occupation:</label>
+                    <input type="text" placeholder="Enter occupation">
+                </div>
+                <div class="form-group">
+                    <label>Contact Number (WhatsApp/Mobile):</label>
+                    <input type="tel" placeholder="0300-0000000">
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group" style="flex: 1 1 100%;">
+                    <label>Permanent Residential Address:</label>
+                    <input type="text" placeholder="Enter complete home address">
+                </div>
+            </div>
+
+            <div class="section-title">Previous Academic Record (If Any)</div>
+            <div class="row">
+                <div class="form-group" style="flex: 2;">
+                    <label>Previous School / College Name:</label>
+                    <input type="text" placeholder="Enter previous institution name">
+                </div>
+                <div class="form-group">
+                    <label>Class Passed:</label>
+                    <input type="text" placeholder="e.g., 8th, Matric">
+                </div>
+                <div class="form-group">
+                    <label>Marks / Grades Obtained:</label>
+                    <input type="text" placeholder="Percentage or Grade">
+                </div>
+            </div>
+
+            <div class="section-title">Rules & Declaration</div>
+            <p style="font-size: 13px; color: #444; text-align: justify; line-height: 1.6; margin-bottom: 30px;">
+                I hereby declare that all the information provided above is true and correct to the best of my
+                knowledge. I promise to abide by all the rules and regulations of <strong>AL-FARHAN MODEL SCHOOL &
+                    COLLEGE KOT-SHAKIR</strong>. I understand that any breach of discipline or false information may
+                result in the cancellation of admission without any prior notice. I will ensure timely payment of all
+                dues.
+            </p>
+
+            <div class="signature-row">
+                <div class="signature-box">Signature of Applicant (Student)</div>
+                <div class="signature-box">Signature of Parent / Guardian</div>
+            </div>
+
+            <div class="signature-row" style="margin-top: 80px;">
+                <div class="signature-box">Admitting Officer / In-charge</div>
+                <div class="signature-box">Principal Signature & Stamp</div>
+            </div>
+
+            <button type="button" class="print-btn" onclick="window.print()"><i class="fas fa-print"></i> Print
+                Registration Form</button>
+        </form>
+    </div>
+</body>
+
+</html>
